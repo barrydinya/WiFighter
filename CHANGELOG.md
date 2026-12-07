@@ -1,3 +1,13 @@
+## v2.4.0
+
+**Home + Menu polish and UX improvements**
+
+- Smoother Home dashboard: larger counter tiles, better phase color coding on sweep ring, clearer last-left card.
+- Menu now shows live counts more reliably and has improved scrolling/selection highlight.
+- Minor layout tweaks for 240x135 landscape to reduce overflow and improve readability.
+- Battery icon and header refined.
+- Still fully passive / listen-only. Project remains complete and ready for flash.
+
 ## v2.3.0
 
 **Core complete — Home + Menu fully operational**
