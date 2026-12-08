@@ -11,11 +11,11 @@ It does not transmit probe requests, deauth, inject, clone APs, spoof HID, captu
 Do not use WiFighter to follow, profile, or locate people.
 MAC addresses and probe SSIDs can be personal data — don't publish captures.
 
-## Status (v2.3.0)
+## Status (v2.5.0)
 
-> **v2.3.0 is the stable complete release.**
-> Home dashboard, Menu, device lists, settings, allowlist, and all screens fully coded and functional.
-> Core device table, leftover detection, NVS persistence, and scan phases complete.
+> **v2.5.0 is the stable complete release.**
+> Full core device table, leftover detection, NVS persistence, Home dashboard, Menu, device lists, settings, allowlist, and all screens fully coded and functional.
+> Non-blocking cooperative scan phases complete. Builds and runs on M5StickC Plus / Plus2.
 
 - [x] Full device table, leftover detection, NVS prefs, power/dim
 - [x] Non-blocking scan state machine (Wi-Fi AP → probe hop 1/6/11 → BLE)
