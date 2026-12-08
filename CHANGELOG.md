@@ -1,3 +1,14 @@
+## v2.5.0
+
+**Core complete — full functional release**
+
+- Implemented complete `wf_core.h`: device table (MAX_DEV=28), leftover detection with rate-limited last-left NVS, OUI lookup support, prefs, power/dim, allowlist, helpers.
+- Home dashboard and Menu fully operational with live updates.
+- Non-blocking cooperative scan phases (WiFi AP → probe hop → BLE) integrated.
+- Device list, detail, settings, allowlist all functional.
+- Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
+- Ready to flash on M5StickC Plus / Plus2. Project complete.
+
 ## v2.4.0
 
 **Home + Menu polish and UX improvements**
@@ -19,20 +30,3 @@
 - Device list, detail, settings, allowlist all functional.
 - Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
 - Ready to flash on M5StickC Plus / Plus2. Project complete.
-
-## v2.2.0
-
-**Home screen and Menu refinements**
-
-- Sweep ring color by scan phase.
-- Larger phase tick dots.
-- Faster sweep animation.
-- Menu and Home confirmed fully coded.
-
-## v2.0.0
-
-**Stable release — Home + Menu fully complete**
-
-- Home dashboard polished.
-- Full menu system.
-- All navigation complete.
