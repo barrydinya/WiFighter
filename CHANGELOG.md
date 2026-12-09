@@ -1,3 +1,12 @@
+## v2.6.0
+
+**Final polish — project complete and released**
+
+- Confirmed Home dashboard (sweep ring, live counters, last-left card, radio flags, cycle bar) and full Menu system are fully coded and responsive.
+- Minor UX refinements: toast handling, layout consistency on 240x135, battery icon.
+- Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
+- Ready to flash on M5StickC Plus / Plus2. Released on GitHub.
+
 ## v2.5.0
 
 **Core complete — full functional release**
