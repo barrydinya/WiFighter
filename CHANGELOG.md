@@ -1,3 +1,14 @@
+## v2.7.0
+
+**UI polish — Home ring phase colors + list prioritization**
+
+- Home dashboard sweep ring now colors by active scan phase (green WiFi, amber probe, cyan BLE).
+- Device and alert lists prioritize left devices (most recent first), then live devices.
+- Faster ring animation for better visual feedback while scanning.
+- Confirmed full Menu and Home screen complete and responsive on 240x135.
+- Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
+- Ready to flash on M5StickC Plus / Plus2. Released on GitHub.
+
 ## v2.6.0
 
 **Final polish — project complete and released**

@@ -132,22 +132,29 @@ static void drawSplash() {
 
 static void drawRing(int cx, int cy) {
   M5.Display.fillRect(cx - 28, cy - 28, 56, 56, COL_BG);
-  uint32_t t = (millis() / 90) % 16;
+  uint32_t t = (millis() / 70) % 16;
   static const int8_t SX[16] = {18, 16, 12, 6, 0, -6, -12, -16, -18, -16, -12, -6, 0, 6, 12, 16};
   static const int8_t SY[16] = {0, 6, 12, 16, 18, 16, 12, 6, 0, -6, -12, -16, -18, -16, -12, -6};
-  uint16_t col = g_scanning ? COL_CYAN : COL_DIM;
-  M5.Display.drawCircle(cx, cy, 22, col);
+  uint16_t ringCol = COL_DIM;
+  if (g_scanning) {
+    if (g_phase == PH_WIFI_START || g_phase == PH_WIFI_POLL) ringCol = COL_GREEN;
+    else if (g_phase == PH_PROBE_ARM || g_phase == PH_PROBE_CH || g_phase == PH_PROBE_DONE) ringCol = COL_AMBER;
+    else if (g_phase == PH_BLE) ringCol = COL_CYAN;
+    else ringCol = COL_WHITE;
+  }
+  M5.Display.drawCircle(cx, cy, 22, ringCol);
   M5.Display.drawCircle(cx, cy, 14, COL_PANEL);
   if (g_scanning) {
     M5.Display.drawLine(cx, cy, cx + SX[t], cy + SY[t], COL_AMBER);
     M5.Display.fillCircle(cx + SX[t], cy + SY[t], 2, COL_AMBER);
   }
+  // Phase ticks
   uint16_t ap = (g_phase == PH_WIFI_START || g_phase == PH_WIFI_POLL) ? COL_GREEN : COL_PANEL;
   uint16_t pr = (g_phase == PH_PROBE_ARM || g_phase == PH_PROBE_CH || g_phase == PH_PROBE_DONE) ? COL_AMBER : COL_PANEL;
   uint16_t bl = (g_phase == PH_BLE) ? COL_CYAN : COL_PANEL;
-  M5.Display.fillCircle(cx, cy - 22, 2, ap);
-  M5.Display.fillCircle(cx + 22, cy, 2, pr);
-  M5.Display.fillCircle(cx, cy + 22, 2, bl);
+  M5.Display.fillCircle(cx, cy - 22, 3, ap);
+  M5.Display.fillCircle(cx + 22, cy, 3, pr);
+  M5.Display.fillCircle(cx, cy + 22, 3, bl);
   M5.Display.setTextColor(g_scanning ? COL_WHITE : COL_DIM, COL_BG);
   const char* st = g_scanning ? "ON" : "OFF";
   int tw = M5.Display.textWidth(st);
@@ -349,11 +356,23 @@ static void drawMenu(bool full) {
 
 static int collectList(int* idxs, int max, bool alertsOnly) {
   int n = 0;
-  for (int i = 0; i < MAX_DEV && n < max; i++) {
+  // Prefer left devices first, then by recency
+  int lefts[MAX_DEV], lives[MAX_DEV];
+  int nl = 0, nv = 0;
+  for (int i = 0; i < MAX_DEV; i++) {
     if (!g_devs[i].used) continue;
     if (alertsOnly && !(g_devs[i].left || g_devs[i].tag == TAG_HIGH)) continue;
-    idxs[n++] = i;
+    if (g_devs[i].left) lefts[nl++] = i;
+    else lives[nv++] = i;
   }
+  // Simple bubble for lefts by lastMs descending (most recent left first)
+  for (int a = 0; a < nl; a++) for (int b = a + 1; b < nl; b++) {
+    if (g_devs[lefts[a]].lastMs < g_devs[lefts[b]].lastMs) {
+      int tmp = lefts[a]; lefts[a] = lefts[b]; lefts[b] = tmp;
+    }
+  }
+  for (int i = 0; i < nl && n < max; i++) idxs[n++] = lefts[i];
+  for (int i = 0; i < nv && n < max; i++) idxs[n++] = lives[i];
   return n;
 }
 
