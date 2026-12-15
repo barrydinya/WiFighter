@@ -47,6 +47,18 @@ static int collectDevs(int* idxs, int max, bool alertsOnly) {
     if (alertsOnly && !(g_devs[i].left || g_devs[i].tag == TAG_HIGH)) continue;
     idxs[n++] = i;
   }
+  // Prioritize left devices (most recent leftovers first)
+  for (int a = 0; a < n - 1; a++) {
+    for (int b = a + 1; b < n; b++) {
+      bool aLeft = g_devs[idxs[a]].left;
+      bool bLeft = g_devs[idxs[b]].left;
+      if (bLeft && !aLeft) {
+        int tmp = idxs[a]; idxs[a] = idxs[b]; idxs[b] = tmp;
+      } else if (aLeft == bLeft && g_devs[idxs[b]].lastMs > g_devs[idxs[a]].lastMs) {
+        int tmp = idxs[a]; idxs[a] = idxs[b]; idxs[b] = tmp;
+      }
+    }
+  }
   return n;
 }
 
@@ -99,27 +111,38 @@ void drawHome(bool force) {
 
   M5.Display.setTextColor(TFT_WHITE);
   M5.Display.setTextSize(1);
-  int y = 22;
+  int y = 20;
 
-  // Status line
-  M5.Display.setCursor(2, y);
-  M5.Display.printf("Status: %s  %s", g_status, phaseLabel());
-  y += 12;
+  // Phase bar (colored by active phase)
+  uint16_t pc = phaseColor();
+  M5.Display.fillRect(2, y, M5.Display.width() - 4, 6, TFT_DARKGREY);
+  M5.Display.fillRect(2, y, 40, 6, pc);  // fixed indicator for phase
+  M5.Display.setCursor(50, y - 1);
+  M5.Display.setTextColor(pc);
+  M5.Display.print(phaseLabel());
+  y += 10;
 
   // Counts
+  M5.Display.setTextColor(TFT_WHITE);
   M5.Display.setCursor(2, y);
   M5.Display.printf("Live:%d  Left:%d  High:%d  Tot:%d",
                     countLive(), countLeft(), countHigh(), countUsed());
   y += 12;
 
-  // Next scan
+  // Progress bar for scan cycle
   int sec = secondsUntilScan();
+  int period = g_scanPeriodSec;
+  int prog = period > 0 ? ((period - sec) * (M5.Display.width() - 8)) / period : 0;
+  if (prog < 0) prog = 0;
   M5.Display.setCursor(2, y);
   if (g_scanning) {
-    M5.Display.printf("Next scan: %ds   Period:%ds", sec, g_scanPeriodSec);
+    M5.Display.printf("Next: %ds", sec);
   } else {
-    M5.Display.print("Scanning: paused");
+    M5.Display.print("Paused");
   }
+  y += 10;
+  M5.Display.drawRect(2, y, M5.Display.width() - 4, 8, TFT_WHITE);
+  M5.Display.fillRect(3, y + 1, prog, 6, TFT_GREEN);
   y += 12;
 
   // Last left
