@@ -14,7 +14,7 @@ Detects nearby WiFi APs, probe requests, and BLE advertisers, then marks devices
 - Device table with MAC, SSID/name, RSSI, hits, kind (W/P/B), high-interest tag
 - Leftover detection (configurable window)
 - Allow-list (ignore specific MACs, persisted in NVS)
-- On-device UI: Home dashboard, Menu, Devices list, Alerts, Allow list, Settings, Detail view, About
+- On-device UI: Home dashboard with phase-colored progress, Menu, Devices list, Alerts, Allow list, Settings, Detail view, About
 - Button navigation (A next/cycle, B select/back; long B → Home)
 - Settings: toggles, scan period, left window, idle dim, brightness
 - Serial dump of device table
@@ -55,8 +55,8 @@ Board JSON files are included in `boards/`.
 
 ## Screens
 
-- **Home**: live/left/high counts, next scan countdown, last left device, radio status, error banner
-- **Devices / Alerts**: scrollable list (kind, label, RSSI); B → detail
+- **Home**: live/left/high counts, phase-colored progress bar, next scan countdown, last left device, radio status, error banner
+- **Devices / Alerts**: scrollable list prioritizing left devices (kind, label, RSSI); B → detail
 - **Allow List**: managed MACs that are ignored; B removes selected
 - **Settings**: toggles and values (cycle with B)
 - **Detail**: full info + vendor; A adds to allow-list
@@ -68,7 +68,7 @@ This tool is for **authorized penetration testing, security research, and educat
 
 ## Status
 
-v2.8.0 — UI (Home + full menu system) complete. Ready for field use on owned networks.
+v2.9.0 — UI (Home + full menu system) complete with visual polish. Ready for field use on owned networks.
 
 ## License
 

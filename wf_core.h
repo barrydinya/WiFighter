@@ -8,7 +8,7 @@
 #include <Preferences.h>
 #include "oui.h"
 
-#define FW_VERSION "2.8.0"
+#define FW_VERSION "2.9.0"
 #define MAX_DEV 28
 #define PROBE_SLOTS 12
 #define ALLOW_SLOTS 6
@@ -139,6 +139,15 @@ static const char* phaseLabel() {
     case PH_BLE: return "BLE";
     case PH_FINISH: return "fin";
     default: return "wait";
+  }
+}
+
+static uint16_t phaseColor() {
+  switch (g_phase) {
+    case PH_WIFI_START: case PH_WIFI_POLL: return TFT_GREEN;
+    case PH_PROBE_ARM: case PH_PROBE_CH: case PH_PROBE_DONE: return TFT_ORANGE;
+    case PH_BLE: return TFT_CYAN;
+    default: return TFT_WHITE;
   }
 }
 
