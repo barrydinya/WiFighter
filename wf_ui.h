@@ -113,65 +113,69 @@ void drawHome(bool force) {
   M5.Display.setTextSize(1);
   int y = 20;
 
-  // Phase bar (colored by active phase)
+  // Phase indicator with color bar
   uint16_t pc = phaseColor();
-  M5.Display.fillRect(2, y, M5.Display.width() - 4, 6, TFT_DARKGREY);
-  M5.Display.fillRect(2, y, 40, 6, pc);  // fixed indicator for phase
-  M5.Display.setCursor(50, y - 1);
+  M5.Display.fillRect(2, y, M5.Display.width() - 4, 8, TFT_DARKGREY);
+  int phaseW = 60;
+  M5.Display.fillRect(2, y, phaseW, 8, pc);
+  M5.Display.setCursor(phaseW + 6, y);
   M5.Display.setTextColor(pc);
   M5.Display.print(phaseLabel());
-  y += 10;
-
-  // Counts
-  M5.Display.setTextColor(TFT_WHITE);
-  M5.Display.setCursor(2, y);
-  M5.Display.printf("Live:%d  Left:%d  High:%d  Tot:%d",
-                    countLive(), countLeft(), countHigh(), countUsed());
   y += 12;
 
-  // Progress bar for scan cycle
+  // Count tiles
+  M5.Display.setTextColor(TFT_WHITE);
+  char counts[64];
+  snprintf(counts, sizeof(counts), "Live:%-2d Left:%-2d High:%-2d Tot:%-2d",
+           countLive(), countLeft(), countHigh(), countUsed());
+  M5.Display.setCursor(2, y);
+  M5.Display.print(counts);
+  y += 14;
+
+  // Scan progress
   int sec = secondsUntilScan();
   int period = g_scanPeriodSec;
   int prog = period > 0 ? ((period - sec) * (M5.Display.width() - 8)) / period : 0;
   if (prog < 0) prog = 0;
+  if (prog > M5.Display.width() - 8) prog = M5.Display.width() - 8;
   M5.Display.setCursor(2, y);
   if (g_scanning) {
-    M5.Display.printf("Next: %ds", sec);
+    M5.Display.printf("Next scan: %ds", sec);
   } else {
-    M5.Display.print("Paused");
+    M5.Display.print("Scanning paused");
   }
   y += 10;
   M5.Display.drawRect(2, y, M5.Display.width() - 4, 8, TFT_WHITE);
   M5.Display.fillRect(3, y + 1, prog, 6, TFT_GREEN);
   y += 12;
 
-  // Last left
+  // Last left device
   M5.Display.setCursor(2, y);
   if (g_lastLeft >= 0 && g_devs[g_lastLeft].used) {
     char mac[18];
     macFmt(g_devs[g_lastLeft].mac, mac, sizeof(mac));
     const char* lbl = g_devs[g_lastLeft].ssid[0] ? g_devs[g_lastLeft].ssid :
                       (g_devs[g_lastLeft].name[0] ? g_devs[g_lastLeft].name : mac);
-    M5.Display.printf("Last left: %s", lbl);
+    M5.Display.printf("Last left: %.18s", lbl);
   } else {
     M5.Display.print("Last left: none");
   }
   y += 12;
 
-  // Radios
+  // Radios status
   M5.Display.setCursor(2, y);
-  M5.Display.printf("WiFi:%s BLE:%s Probe:%s",
-                    g_wifiOn ? "on" : "off",
-                    g_bleOn ? "on" : "off",
-                    g_probesOn ? "on" : "off");
+  M5.Display.printf("W:%s B:%s P:%s",
+                    g_wifiOn ? "ON" : "OFF",
+                    g_bleOn ? "ON" : "OFF",
+                    g_probesOn ? "ON" : "OFF");
   y += 14;
 
   // Error banner
   const char* err = activeErr();
   if (err) {
-    M5.Display.fillRect(0, y, M5.Display.width(), 16, TFT_RED);
+    M5.Display.fillRect(0, y, M5.Display.width(), 14, TFT_RED);
     M5.Display.setTextColor(TFT_WHITE, TFT_RED);
-    M5.Display.setCursor(2, y + 3);
+    M5.Display.setCursor(2, y + 2);
     M5.Display.print(err);
   }
 
@@ -189,7 +193,7 @@ void drawHome(bool force) {
 static void drawMenu() {
   M5.Display.fillScreen(TFT_BLACK);
   drawHeader("Menu");
-  int y = 22;
+  int y = 20;
   for (int i = 0; i < MENU_COUNT; i++) {
     if (i == g_menuIdx) {
       M5.Display.fillRect(0, y - 1, M5.Display.width(), 14, TFT_BLUE);
@@ -199,6 +203,16 @@ static void drawMenu() {
     }
     M5.Display.setCursor(4, y);
     M5.Display.print(menuItems[i]);
+    // Live counts on right for relevant items
+    char cnt[8] = "";
+    if (i == 0) snprintf(cnt, sizeof(cnt), "%d", countUsed());
+    else if (i == 1) snprintf(cnt, sizeof(cnt), "%d", countAlerts());
+    else if (i == 2) snprintf(cnt, sizeof(cnt), "%d", g_allowUsed);
+    if (cnt[0]) {
+      int cw = M5.Display.textWidth(cnt);
+      M5.Display.setCursor(M5.Display.width() - cw - 4, y);
+      M5.Display.print(cnt);
+    }
     y += 14;
   }
   drawFooter("A: next", "B: select");
@@ -283,7 +297,6 @@ static void drawSettings() {
     }
     M5.Display.setCursor(2, y);
     M5.Display.print(setItems[i]);
-    // value on right
     char val[16] = "";
     if (i == 0) snprintf(val, sizeof(val), "%s", g_wifiOn ? "ON" : "OFF");
     else if (i == 1) snprintf(val, sizeof(val), "%s", g_bleOn ? "ON" : "OFF");
