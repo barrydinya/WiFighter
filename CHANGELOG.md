@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0 — 2026-12-15
+- Home screen polished: clearer phase color bar, compact count tiles, better progress and status layout for 240x135
+- Menu now displays live counts next to Devices, Alerts, and Allow List items
+- Minor layout and readability improvements across UI
+- Version bump; project complete and field-ready
+- Still fully passive / listen-only by design
+
 ## 2.9.0 — 2026-12-14
 - Home screen: phase-colored progress bar and improved layout with visual scan indicator
 - Device and alert lists now prioritize left devices (most recent leftovers first)
