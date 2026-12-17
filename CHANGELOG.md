@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0 — 2026-12-16
+- Home dashboard: colored count tiles (LIVE/LEFT/HIGH/TOT), phase bar, uptime, improved last-left with kind marker
+- Menu labels tightened; live counts remain
+- Layout refined for 240x135 readability and scan feedback
+- Version bump; Home + Menu fully operational and polished
+- Still fully passive / listen-only by design. Ready to flash.
+
 ## 3.0.0 — 2026-12-15
 - Home screen polished: clearer phase color bar, compact count tiles, better progress and status layout for 240x135
 - Menu now displays live counts next to Devices, Alerts, and Allow List items

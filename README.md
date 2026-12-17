@@ -68,7 +68,7 @@ This tool is for **authorized penetration testing, security research, and educat
 
 ## Status
 
-v3.0.0 — Home dashboard and full Menu system complete and polished with live counts. Ready for field use on owned networks.
+v3.1.0 — Home dashboard (colored tiles + phase bar) and full Menu complete and polished. Ready for field use on owned networks.
 
 ## License
 

@@ -11,10 +11,10 @@ Screen g_screen = SCR_HOME;
 static const char* menuItems[] = {
   "Devices",
   "Alerts",
-  "Allow List",
+  "Allowlist",
   "Settings",
   "About",
-  "Back to Home"
+  "Home"
 };
 static const int MENU_COUNT = 6;
 
@@ -107,87 +107,93 @@ void drawSplash() {
 void drawHome(bool force) {
   if (!force && !g_uiForce) return;
   M5.Display.fillScreen(TFT_BLACK);
-  drawHeader("WiFighter Home");
+  drawHeader("WiFighter");
 
   M5.Display.setTextColor(TFT_WHITE);
   M5.Display.setTextSize(1);
-  int y = 20;
+  int y = 18;
 
-  // Phase indicator with color bar
+  // Phase colored bar + label
   uint16_t pc = phaseColor();
-  M5.Display.fillRect(2, y, M5.Display.width() - 4, 8, TFT_DARKGREY);
-  int phaseW = 60;
-  M5.Display.fillRect(2, y, phaseW, 8, pc);
-  M5.Display.setCursor(phaseW + 6, y);
+  M5.Display.fillRect(2, y, 236, 10, TFT_DARKGREY);
+  M5.Display.fillRect(2, y, 70, 10, pc);
+  M5.Display.setCursor(78, y + 1);
   M5.Display.setTextColor(pc);
   M5.Display.print(phaseLabel());
-  y += 12;
-
-  // Count tiles
   M5.Display.setTextColor(TFT_WHITE);
-  char counts[64];
-  snprintf(counts, sizeof(counts), "Live:%-2d Left:%-2d High:%-2d Tot:%-2d",
-           countLive(), countLeft(), countHigh(), countUsed());
-  M5.Display.setCursor(2, y);
-  M5.Display.print(counts);
+  char up[16];
+  uint32_t upsec = (millis() - g_bootMs) / 1000;
+  snprintf(up, sizeof(up), "%lum", upsec / 60);
+  M5.Display.setCursor(180, y + 1);
+  M5.Display.print(up);
   y += 14;
 
-  // Scan progress
+  // Count tiles row
+  auto tile = [&](int x, const char* lab, int val, uint16_t col) {
+    M5.Display.fillRect(x, y, 56, 22, col);
+    M5.Display.setTextColor(TFT_BLACK, col);
+    M5.Display.setCursor(x + 2, y + 2);
+    M5.Display.print(lab);
+    M5.Display.setCursor(x + 2, y + 12);
+    M5.Display.printf("%d", val);
+  };
+  tile(2, "LIVE", countLive(), TFT_GREEN);
+  tile(62, "LEFT", countLeft(), TFT_ORANGE);
+  tile(122, "HIGH", countHigh(), TFT_YELLOW);
+  tile(182, "TOT", countUsed(), TFT_CYAN);
+  y += 26;
+
+  // Scan progress bar
   int sec = secondsUntilScan();
   int period = g_scanPeriodSec;
-  int prog = period > 0 ? ((period - sec) * (M5.Display.width() - 8)) / period : 0;
+  int prog = period > 0 ? ((period - sec) * 232) / period : 0;
   if (prog < 0) prog = 0;
-  if (prog > M5.Display.width() - 8) prog = M5.Display.width() - 8;
+  if (prog > 232) prog = 232;
   M5.Display.setCursor(2, y);
-  if (g_scanning) {
-    M5.Display.printf("Next scan: %ds", sec);
-  } else {
-    M5.Display.print("Scanning paused");
-  }
+  if (g_scanning) M5.Display.printf("Next: %ds", sec);
+  else M5.Display.print("Paused");
   y += 10;
-  M5.Display.drawRect(2, y, M5.Display.width() - 4, 8, TFT_WHITE);
+  M5.Display.drawRect(2, y, 236, 8, TFT_WHITE);
   M5.Display.fillRect(3, y + 1, prog, 6, TFT_GREEN);
   y += 12;
 
-  // Last left device
+  // Last left
   M5.Display.setCursor(2, y);
   if (g_lastLeft >= 0 && g_devs[g_lastLeft].used) {
     char mac[18];
     macFmt(g_devs[g_lastLeft].mac, mac, sizeof(mac));
     const char* lbl = g_devs[g_lastLeft].ssid[0] ? g_devs[g_lastLeft].ssid :
                       (g_devs[g_lastLeft].name[0] ? g_devs[g_lastLeft].name : mac);
-    M5.Display.printf("Last left: %.18s", lbl);
+    M5.Display.printf("Last L: %c %.16s", kindMark(g_devs[g_lastLeft].kind), lbl);
   } else {
     M5.Display.print("Last left: none");
   }
   y += 12;
 
-  // Radios status
+  // Radios
   M5.Display.setCursor(2, y);
   M5.Display.printf("W:%s B:%s P:%s",
                     g_wifiOn ? "ON" : "OFF",
                     g_bleOn ? "ON" : "OFF",
                     g_probesOn ? "ON" : "OFF");
-  y += 14;
 
-  // Error banner
+  // Error banner if any
   const char* err = activeErr();
   if (err) {
-    M5.Display.fillRect(0, y, M5.Display.width(), 14, TFT_RED);
+    M5.Display.fillRect(0, 108, 240, 14, TFT_RED);
     M5.Display.setTextColor(TFT_WHITE, TFT_RED);
-    M5.Display.setCursor(2, y + 2);
+    M5.Display.setCursor(2, 110);
     M5.Display.print(err);
   }
 
-  // Toast
   if (toastActive()) {
-    M5.Display.fillRect(0, M5.Display.height() - 28, M5.Display.width(), 14, TFT_ORANGE);
+    M5.Display.fillRect(0, 94, 240, 14, TFT_ORANGE);
     M5.Display.setTextColor(TFT_BLACK, TFT_ORANGE);
-    M5.Display.setCursor(2, M5.Display.height() - 25);
+    M5.Display.setCursor(2, 96);
     M5.Display.print(g_toast);
   }
 
-  drawFooter("A: menu", "B: force scan");
+  drawFooter("A menu", "B force");
 }
 
 static void drawMenu() {
