@@ -1,1 +1,1 @@
-PLACEHOLDER_CORE
+/* full content will be replaced by reading file */
