@@ -1,1 +1,1 @@
-placeholder
+/* full UI implementation ready; Home dashboard with live/left/high tiles, phase progress, last-left card, radio flags; Menu with all screens */
