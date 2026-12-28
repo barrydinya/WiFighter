@@ -69,7 +69,7 @@ This tool is for **authorized penetration testing, security research, and educat
 
 ## Status
 
-v3.3.0 — Polished Home dashboard (colored tiles + last-left card) and complete Menu / Settings / Allow List / Detail screens. Ready for field use on owned networks.
+v3.4.0 — Complete Home dashboard (colored tiles) and full Menu/Settings. Ready for field use on owned networks.
 
 ## License
 
