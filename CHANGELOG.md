@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.5.0 — 2026-12-28
+* Complete Home dashboard with colored count tiles, phase bar, last-left with kind+name, radios, uptime.
+* Full Menu with live counts, navigation to all screens.
+* Selectable device/alert lists with A to open full Detail view.
+* Detail view shows MAC, kind, status, RSSI, hits, name, tag; A adds to allow-list.
+* Allow List with remove support.
+* Settings with cycling values for period/window.
+* Clear confirmation screen.
+* Improved navigation and toasts.
+* Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
+* Ready for field use on owned networks. Home + Menu fully coded and polished.
+
 ## 3.4.0 — 2026-12-27
 * Restored and polished complete Home dashboard with colored count tiles (LIVE / LEFT / HIGH / TOT), phase-colored progress bar, last-left card with kind marker, uptime, radio flags.
 * Full Menu with live counts on Devices / Alerts, navigation for Settings / Allow / About / Clear / Dump.
@@ -8,17 +20,6 @@
 * Button navigation (A acts/selects, B cycles/next; long B → Home) fully wired.
 * Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
 * Ready for field use on owned networks. Home + Menu complete.
-
-## 3.3.0 — 2026-12-26
-* Polished Home dashboard: colored count tiles (LIVE / LEFT / HIGH / TOT), improved phase bar, last-left card with kind + name, uptime, radio flags.
-* Full Menu with live counts on Devices / Alerts / Allow List.
-* Implemented complete Settings screen (toggles + period / window / brightness / dim, persisted).
-* Implemented Allow List screen (view + remove).
-* Implemented Detail view (MAC, kind, RSSI, hits, name/SSID, OUI, tag) with one-press add-to-allow.
-* Device / Alert lists show kind + short MAC + name, prioritize left devices, support select-to-detail.
-* Navigation cleaned up and aligned with controls: A selects/acts, B cycles/next, long B → Home.
-* Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
-* Ready for field use on owned networks.
 
 ## Previous
 See git history for earlier stubs and scan implementation.
