@@ -69,7 +69,7 @@ This tool is for **authorized penetration testing, security research, and educat
 
 ## Status
 
-v3.4.0 — Complete Home dashboard (colored tiles) and full Menu/Settings. Ready for field use on owned networks.
+v3.6.0 — Complete core, Home dashboard (colored tiles), full Menu/Settings/Detail/Allow. Passive listen-only. Ready for field use on owned networks.
 
 ## License
 
