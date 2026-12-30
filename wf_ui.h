@@ -173,6 +173,7 @@ static void drawDetail() {
   char mac[18];
   macFmt(d.mac, mac, sizeof(mac));
   const char* kn = (d.kind == KIND_WIFI) ? "WiFi" : (d.kind == KIND_PROBE) ? "Probe" : "BLE";
+  const char* oui = ouiLookup(d.mac);
   M5.Display.setTextColor(0xFFFF);
   M5.Display.setCursor(8, 22);
   M5.Display.printf("%s  %s", kn, d.left ? "LEFT" : "LIVE");
@@ -184,7 +185,8 @@ static void drawDetail() {
   const char* nm = d.name[0] ? d.name : d.ssid;
   if (nm[0]) M5.Display.printf("Name:%s", nm);
   M5.Display.setCursor(8, 78);
-  M5.Display.printf("Tag:%s", d.tag == TAG_HIGH ? "HIGH" : "none");
+  if (oui[0]) M5.Display.printf("Vendor:%s", oui);
+  else M5.Display.printf("Tag:%s", d.tag == TAG_HIGH ? "HIGH" : "none");
   M5.Display.setCursor(8, 100);
   M5.Display.print("A: Allow  B: Back");
 }
