@@ -7,7 +7,7 @@
 #include <esp_wifi.h>
 #include <esp_sleep.h>
 
-#define FW_VERSION "3.7.0"
+#define FW_VERSION "3.8.0"
 #define MAX_DEV 28
 #define PROBE_SLOTS 12
 #define ALLOW_SLOTS 6
@@ -219,7 +219,10 @@ static void markLeft() {
       g_devs[i].left = false;
     }
   }
-  if (newestLeft >= 0) g_lastLeft = newestLeft;
+  if (newestLeft >= 0) {
+    g_lastLeft = newestLeft;
+    saveLastLeft();
+  }
 }
 
 static void clearTable() {
@@ -256,8 +259,21 @@ static void tickPower() {
   // Optional deep sleep on long idle could be added, but keep simple
 }
 
-static void restoreLastLeftStub() {
-  // Placeholder for NVS restore of last left; currently no-op
+static void restoreLastLeft() {
+  g_prefs.begin("wifighter", true);
+  uint8_t mac[6];
+  if (g_prefs.getBytes("lastleft", mac, 6) == 6) {
+    int idx = findDev(mac);
+    if (idx >= 0) g_lastLeft = idx;
+  }
+  g_prefs.end();
+}
+
+static void saveLastLeft() {
+  if (g_lastLeft < 0 || !g_devs[g_lastLeft].used) return;
+  g_prefs.begin("wifighter", false);
+  g_prefs.putBytes("lastleft", g_devs[g_lastLeft].mac, 6);
+  g_prefs.end();
 }
 
 static void logCycle() {

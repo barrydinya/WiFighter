@@ -42,9 +42,8 @@ static void drawCountTile(int x, int y, const char* label, int val, uint16_t col
   M5.Display.printf("%2d", val);
 }
 
-// Simple sweep indicator: arc-like using filled sectors approximation via bars or circle
+// Improved sweep ring using arc approximation with lines for better visual feedback
 static void drawSweepRing(int cx, int cy, int r, uint16_t col) {
-  // Draw a progress ring using multiple lines or filled arc approximation
   float progress = 0.0f;
   switch (g_phase) {
     case PH_WIFI_START: case PH_WIFI_POLL: progress = 0.33f; break;
@@ -53,16 +52,18 @@ static void drawSweepRing(int cx, int cy, int r, uint16_t col) {
     case PH_FINISH: progress = 1.0f; break;
     default: progress = 0.0f;
   }
-  // Simple: draw a circle outline and fill a sector with lines
-  M5.Display.drawCircle(cx, cy, r, 0x7BEF);
-  int steps = 12;
+  M5.Display.drawCircle(cx, cy, r, 0x4208);
+  M5.Display.drawCircle(cx, cy, r-1, 0x4208);
+  int steps = 16;
   int fillSteps = (int)(progress * steps);
   for (int i = 0; i < fillSteps; i++) {
-    float ang = (i * 30.0f - 90.0f) * 3.14159f / 180.0f;
-    int x2 = cx + (int)(r * cos(ang));
-    int y2 = cy + (int)(r * sin(ang));
+    float ang = (i * 22.5f - 90.0f) * 3.14159f / 180.0f;
+    int x2 = cx + (int)((r-2) * cos(ang));
+    int y2 = cy + (int)((r-2) * sin(ang));
     M5.Display.drawLine(cx, cy, x2, y2, col);
   }
+  // Center dot
+  M5.Display.fillCircle(cx, cy, 2, col);
 }
 
 static void drawHome(bool full) {

@@ -69,7 +69,7 @@ This tool is for **authorized penetration testing, security research, and educat
 
 ## Status
 
-v3.7.0 — Complete core, polished Home dashboard (colored tiles + sweep ring), full Menu/Settings/Detail/Allow with left-priority lists. Passive listen-only. Ready for field use on owned networks.
+v3.8.0 — Complete core, polished Home dashboard (colored tiles + improved sweep ring), full Menu/Settings/Detail/Allow with left-priority lists, last-left NVS persistence. Passive listen-only. Ready for field use on owned networks.
 
 ## License
 

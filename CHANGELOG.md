@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.0 — 2026-12-31
+* Persisted last-left device MAC to NVS so it survives reboots (restore on boot, save on new left).
+* Improved Home sweep ring: dual outline, denser steps, center dot for clearer phase indication.
+* Home and Menu remain fully coded, responsive, and live-updating.
+* Still fully passive / listen-only by design. No deauth, association, injection, or GATT connect.
+* Ready for field use on owned networks / authorized testing.
+
 ## 3.7.0 — 2026-12-30
 * Polished Home dashboard: added phase-colored sweep ring indicator alongside progress bar for better scan phase visibility.
 * Device and Alert lists now prioritize left devices first (most recent leftovers at top), then live devices, with proper index mapping and paging support.

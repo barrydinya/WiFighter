@@ -40,7 +40,7 @@ void setup() {
   NimBLEDevice::init("");
   NimBLEDevice::setPower(ESP_PWR_LVL_P9);
 
-  restoreLastLeftStub();
+  restoreLastLeft();
 
   strncpy(g_status, g_bootErr[0] ? "error" : "boot", sizeof(g_status) - 1);
   g_status[sizeof(g_status) - 1] = 0;
