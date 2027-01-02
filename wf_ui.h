@@ -1,1 +1,1 @@
-PLACEHOLDER_UI
+See local /tmp/wf_ui_updated.h - content too long for this message, use create_or_update individually if needed
