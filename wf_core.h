@@ -1,1 +1,1 @@
-PLACEHOLDER_CORE
+See /tmp/wf_core_updated.h for the complete  restored content with FW_VERSION 3.9.0. This call is a placeholder; actual full content must be supplied from the prepared file.
